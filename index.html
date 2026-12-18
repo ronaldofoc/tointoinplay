@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5fbf5">
+<meta name="description" content="TointoinPlay: jogos da memória, associações, encaixes, labirintos, caça às baratas, corrida de veículos, desenho e pintura e um temporizador divertido para crianças.">
+<title>TointoinPlay — Hora de brincar!</title>
+<link rel="stylesheet" href="styles.css?v=11">
+<script defer src="app.js?v=9"></script>
+<script defer src="new-games.js?v=4"></script>
+<script defer src="puzzle.js?v=4"></script>
+<script defer src="race.js?v=6"></script>
+<script defer src="draw-models.js?v=1"></script>
+<script defer src="drawing.js?v=2"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="nav-wrap">
+    <button class="brand" data-go="home" aria-label="TointoinPlay, início">
+      <span class="brand-mark"><i></i><i></i><i></i><b>t</b></span>
+      <span class="brand-name">tointoin<span>Play</span><small>BRINQUE E DESCUBRA</small></span>
+    </button>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <button class="nav-btn nav-home active" data-go="home"><span class="nav-symbol" aria-hidden="true">⌂</span><span>Início</span></button>
+      <div class="games-menu-wrap" id="gamesMenuWrap">
+        <button type="button" class="nav-btn games-toggle" id="gamesMenuToggle" aria-expanded="false" aria-controls="gamesMenu">
+          <span class="games-grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Jogos</span><i class="menu-chevron" aria-hidden="true"></i>
+        </button>
+        <div class="games-dropdown" id="gamesMenu" role="group" aria-label="Escolha um jogo" hidden>
+          <button class="nav-btn game-menu-item" data-go="memory">
+            <span class="menu-thumb menu-memory" aria-hidden="true"><i></i></span><span class="game-menu-label">Jogo da memória</span>
+          </button>
+          <button class="nav-btn game-menu-item" data-go="maze">
+            <span class="menu-thumb menu-maze" aria-hidden="true"><i></i></span><span class="game-menu-label">Trilha das bolinhas</span>
+          </button>
+          <button class="nav-btn game-menu-item" data-go="associate">
+            <span class="menu-thumb menu-associate" aria-hidden="true"><i></i><i></i></span><span class="game-menu-label">Ligue os pares</span>
+          </button>
+          <button class="nav-btn game-menu-item" data-go="puzzle">
+            <span class="menu-thumb menu-puzzle"><img src="assets/puzzle-shapes-2.webp" alt=""></span><span class="game-menu-label">Tabuleiro de encaixes</span>
+          </button>
+          <button class="nav-btn game-menu-item" data-go="roach">
+            <span class="menu-thumb menu-roach"><img src="assets/roach-walk-1.webp" alt=""></span><span class="game-menu-label">Caça às baratas</span>
+          </button>
+          <button class="nav-btn game-menu-item" data-go="race">
+            <span class="menu-thumb menu-race"><img src="assets/race-car.webp" alt=""></span><span class="game-menu-label">Corrida de aventura</span>
+          </button>
+          <button class="nav-btn game-menu-item" data-go="drawing">
+            <span class="menu-thumb menu-drawing"><canvas id="drawMenuArt" width="90" height="90" aria-hidden="true"></canvas></span><span class="game-menu-label">Lousa Mágica</span>
+          </button>
+        </div>
+      </div>
+      <button class="nav-btn nav-timer" data-go="timer"><span class="nav-symbol" aria-hidden="true">◷</span><span>Timer</span></button>
+    </nav>
+    <button id="sound" class="sound" aria-pressed="false" title="Ativar sons"><span id="soundSymbol">♫</span><span id="soundLabel">Som off</span></button>
+  </div>
+</header>
+<main class="container">
+<section class="screen active" id="home" aria-labelledby="homeTitle">
+  <div class="hero">
+    <div class="hero-copy">
+      <h1 id="homeTitle">Que tal brincar <span>hoje?</span></h1>
+      <p>Descubra pares, explore caminhos e divirta-se no seu ritmo. A próxima aventura começa aqui!</p>
+    </div>
+    <div class="hero-image" role="img" aria-label="Coelhinho sorridente com cenoura e brinquedos em um jardim"></div>
+  </div>
+  <div class="section-head"><div><h2>Escolha sua brincadeira</h2><p>Uma aventura diferente a cada jogo.</p></div><span class="section-decor" aria-hidden="true">✿</span></div>
+  <div class="game-cards">
+    <article class="game-card memory-card">
+      <div class="card-art memory-art">
+        <div class="preview-tile photo-one"></div><div class="preview-tile back-preview">?</div><div class="preview-tile photo-two"></div><div class="preview-tile photo-three"></div><div class="mini-star">✦</div>
+      </div>
+      <div class="game-info"><span class="category purple">MEMÓRIA &amp; ATENÇÃO</span><h3>Jogo da memória</h3><p>Vire as cartas e encontre os pares escondidos!</p><button class="play purple-btn" data-go="memory">Jogar agora <span>▶</span></button></div>
+    </article>
+    <article class="game-card maze-card">
+      <div class="card-art maze-art"><div class="mini-maze"><div class="mini-route route-1"></div><div class="mini-route route-2"></div><div class="mini-route route-3"></div><i class="mini-ball"></i><i class="mini-goal"></i></div><span class="mini-flower">✿</span></div>
+      <div class="game-info"><span class="category green">COORDENAÇÃO &amp; CAMINHOS</span><h3>Trilha das bolinhas</h3><p>Leve cada bolinha até o destino pelo labirinto.</p><button class="play green-btn" data-go="maze">Jogar agora <span>▶</span></button></div>
+    </article>
+    <article class="game-card association-card">
+      <div class="card-art association-art" aria-hidden="true">
+        <div class="mini-association-board"><i class="mini-assoc-photo a"></i><i class="mini-assoc-photo b"></i><i class="mini-assoc-photo c"></i><i class="mini-assoc-photo d"></i><i class="mini-connector line-one"></i><i class="mini-connector line-two"></i><i class="mini-pencil pencil-shape"></i></div>
+      </div>
+      <div class="game-info"><span class="category teal">RACIOCÍNIO &amp; DESCOBERTAS</span><h3>Ligue os pares</h3><p>Trace linhas com o lápis e descubra o que combina!</p><button class="play teal-btn" data-go="associate">Jogar agora <span>▶</span></button></div>
+    </article>
+    <article class="game-card puzzle-card">
+      <div class="card-art puzzle-art" aria-hidden="true">
+        <div class="mini-puzzle-board"><span class="mini-puzzle-socket s1"></span><span class="mini-puzzle-socket s2"></span><span class="mini-puzzle-socket s3"></span><img class="mini-puzzle-piece" src="assets/puzzle-shapes-2.webp" alt=""></div>
+        <img class="mini-puzzle-bag" src="assets/puzzle-bag.webp" alt="">
+      </div>
+      <div class="game-info"><span class="category gold">FORMAS &amp; COORDENAÇÃO</span><h3>Tabuleiro de encaixes</h3><p>Tire uma peça da bolsa e encontre seu lugar no tabuleiro.</p><button class="play gold-btn" data-go="puzzle">Jogar agora <span>▶</span></button></div>
+    </article>
+    <article class="game-card roach-card">
+      <div class="card-art roach-art" aria-hidden="true">
+        <div class="mini-roach-floor"><img class="preview-roach" src="assets/roach-walk-1.webp" alt=""><img class="preview-slipper" src="assets/slipper.webp" alt=""></div>
+      </div>
+      <div class="game-info"><span class="category berry">REFLEXOS &amp; AGILIDADE</span><h3>Caça às baratas</h3><p>Use o chinelo para acertar as baratas antes do tempo acabar!</p><button class="play berry-btn" data-go="roach">Jogar agora <span>▶</span></button></div>
+    </article>
+    <article class="game-card race-card">
+      <div class="card-art race-art" aria-hidden="true">
+        <div class="race-preview-road"><i></i><i></i></div>
+        <div class="race-preview-water"><i></i><i></i></div>
+        <img class="race-preview-auto" src="assets/race-car.webp" alt="">
+        <img class="race-preview-barrier" src="assets/race-barrier.webp" alt="">
+        <img class="race-preview-boat" src="assets/race-boat.webp" alt="">
+      </div>
+      <div class="game-info"><span class="category race-category">REFLEXOS &amp; DIREÇÃO</span><h3>Corrida de aventura</h3><p>Dirija no trânsito ou navegue na água, desviando dos obstáculos!</p><button class="play race-btn" data-go="race">Jogar agora <span>▶</span></button></div>
+    </article>
+    <article class="game-card drawing-card">
+      <div class="card-art drawing-art" aria-hidden="true"><div class="draw-preview-sheet"><canvas id="drawHomeArt" width="360" height="250"></canvas></div><i class="draw-preview-pencil"></i><i class="draw-preview-pencil second"></i><i class="draw-preview-eraser"></i></div>
+      <div class="game-info"><span class="category draw-category">CRIATIVIDADE &amp; CORES</span><h3>Lousa Mágica</h3><p>Desenhe, contorne e pinte animais, objetos e personagens!</p><button class="play draw-play" data-go="drawing">Jogar agora <span>▶</span></button></div>
+    </article>
+    <article class="game-card timer-card">
+      <div class="card-art timer-art"><div class="timer-preview-cloud"></div><img src="assets/bunny-idle-v2.webp" alt="Coelhinho esperando uma cenoura"><div class="preview-clock">02:00</div><div class="decor-carrot"><i></i></div><div class="decor-carrot small"><i></i></div></div>
+      <div class="game-info"><span class="category orange">TEMPO &amp; DIVERSÃO</span><h3>Timer do coelhinho</h3><p>Veja o coelhinho comer as cenouras até o tempo acabar.</p><button class="play orange-btn" data-go="timer">Abrir timer <span>▶</span></button></div>
+    </article>
+  </div>
+  <p class="home-note"><span>✿</span> Feito para pequenas grandes descobertas.</p>
+</section>
+<section class="screen" id="memory" aria-labelledby="memoryTitle" hidden>
+  <div class="page-head"><button class="back-link" data-go="home">‹ Voltar ao início</button><h1 id="memoryTitle">Jogo da memória<span>.</span></h1><p>Encontre os pares iguais. Quanto mais você brinca, melhor fica!</p></div>
+  <div class="game-layout">
+    <aside class="controls panel">
+      <h2>Como vamos jogar?</h2>
+      <div class="field-label" id="memoryThemeLabel">Tema das cartas</div>
+      <div class="theme-options" role="group" aria-labelledby="memoryThemeLabel">
+        <button class="theme-choice selected" data-theme="animals" aria-pressed="true"><span class="theme-photo theme-animal"></span>Animais</button>
+        <button class="theme-choice" data-theme="objects" aria-pressed="false"><span class="theme-photo theme-object"></span>Objetos</button>
+        <button class="theme-choice" data-theme="mixed" aria-pressed="false"><span class="theme-photo theme-mixed"></span>Misturado</button>
+      </div>
+      <label class="field-label" id="sizeLabel">Tamanho do tabuleiro</label>
+      <div class="size-options" aria-labelledby="sizeLabel">
+        <button class="size-choice selected" data-size="4" aria-pressed="true">4 × 4<small>16 cartas</small></button>
+        <button class="size-choice" data-size="6" aria-pressed="false">6 × 6<small>36 cartas</small></button>
+        <button class="size-choice" data-size="8" aria-pressed="false">8 × 8<small>64 cartas</small></button>
+        <button class="size-choice" data-size="10" aria-pressed="false">10 × 10<small>100 cartas</small></button>
+        <button class="size-choice" data-size="12" aria-pressed="false">12 × 12<small>144 cartas</small></button>
+        <button class="size-choice" data-size="16" aria-pressed="false">16 × 16<small>256 cartas</small></button>
+      </div>
+      <button id="newMemory" class="play purple-btn">Novo jogo <span>↻</span></button>
+      <div class="tip">Toque em duas cartas. Se forem iguais, elas ficam abertas!</div>
+    </aside>
+    <div class="board-panel panel">
+      <div class="stats">
+        <div class="stat"><span class="stat-symbol lavender">◷</span><div><small>Tempo</small><strong id="memoryTime">00:00</strong></div></div>
+        <div class="stat"><span class="stat-symbol mint">✓</span><div><small>Pares</small><strong id="memoryPairs">0 / 8</strong></div></div>
+        <div class="stat"><span class="stat-symbol peach">↻</span><div><small>Jogadas</small><strong id="memoryMoves">0</strong></div></div>
+      </div>
+      <div class="progress-track"><div id="memoryProgress"></div></div>
+      <p id="memoryStatus" class="game-status" aria-live="polite">Vire uma carta para começar!</p>
+      <div class="board-scroll" id="memoryScroll"><div class="memory-board" id="memoryBoard"></div></div>
+      <p class="scroll-hint" id="scrollHint" hidden>Deslize o tabuleiro para ver todas as cartas.</p>
+    </div>
+  </div>
+</section>
+<section class="screen" id="maze" aria-labelledby="mazeTitle" hidden>
+  <div class="page-head"><button class="back-link" data-go="home">‹ Voltar ao início</button><h1 id="mazeTitle">Trilha das bolinhas<span>.</span></h1><p>Arraste a bolinha pelo caminho até o outro lado!</p></div>
+  <div class="game-layout">
+    <aside class="controls panel">
+      <h2>Escolha a aventura</h2>
+      <label class="field-label">Dificuldade</label>
+      <div class="level-options">
+        <button class="level-choice selected" data-level="0" aria-pressed="true"><i class="level-dot easy"></i><div><strong>Fácil</strong><small>Caminhos espaçosos</small></div></button>
+        <button class="level-choice" data-level="1" aria-pressed="false"><i class="level-dot medium"></i><div><strong>Médio</strong><small>Mais curvas</small></div></button>
+        <button class="level-choice" data-level="2" aria-pressed="false"><i class="level-dot hard"></i><div><strong>Difícil</strong><small>Um grande labirinto</small></div></button>
+      </div>
+      <button id="newMaze" class="play green-btn">Novo caminho <span>↻</span></button>
+      <div class="tip">Segure a bolinha com o dedo ou mouse e arraste pelo caminho. Você também pode usar as setas do teclado.</div>
+    </aside>
+    <div class="board-panel panel">
+      <div class="stats">
+        <div class="stat"><span class="stat-symbol mint">●</span><div><small>Bolinhas</small><strong id="mazeCount">0 / 3</strong></div></div>
+        <div class="stat"><span class="stat-symbol lavender">◷</span><div><small>Tempo</small><strong id="mazeTime">00:00</strong></div></div>
+        <div class="stat"><span class="stat-symbol peach">★</span><div><small>Nível</small><strong id="mazeLevel">Fácil</strong></div></div>
+      </div>
+      <div class="progress-track"><div id="mazeProgress"></div></div>
+      <p class="game-status" id="mazeStatus" aria-live="polite">Leve a bolinha até a estrela!</p>
+      <div class="maze-wrap"><canvas id="mazeCanvas" tabindex="0" aria-label="Labirinto interativo. Use as setas ou arraste a bolinha até a estrela."></canvas></div>
+      <div class="maze-legend"><span><i class="legend-ball"></i>Bolinha</span><span><i class="legend-goal">★</i>Chegada</span><span><i class="legend-wall"></i>Parede</span></div>
+    </div>
+  </div>
+</section>
+<section class="screen" id="timer" aria-labelledby="timerTitle" hidden>
+  <div class="page-head"><button class="back-link" data-go="home">‹ Voltar ao início</button><h1 id="timerTitle">Timer do coelhinho<span>.</span></h1><p>Cada cenoura conta um pouquinho do tempo!</p></div>
+  <div class="game-layout timer-layout">
+    <aside class="controls panel">
+      <h2>Quanto tempo?</h2>
+      <div class="preset-options" aria-label="Tempos rápidos">
+        <button class="preset" data-sec="30">30 seg</button><button class="preset" data-sec="60">1 min</button><button class="preset selected" data-sec="120">2 min</button><button class="preset" data-sec="300">5 min</button><button class="preset" data-sec="600">10 min</button><button class="preset" data-sec="900">15 min</button>
+      </div>
+      <label class="field-label">Personalize o tempo</label>
+      <div class="time-inputs"><label><input id="minutes" type="number" min="0" max="180" value="2" inputmode="numeric"><small>Minutos</small></label><b>:</b><label><input id="seconds" type="number" min="0" max="59" value="0" inputmode="numeric"><small>Segundos</small></label></div>
+      <div class="timer-actions"><button class="play orange-btn" id="timerStart">Começar <span>▶</span></button><button class="secondary-btn" id="timerReset">Reiniciar ↻</button></div>
+      <div class="tip">O coelhinho come as 10 cenouras ao longo do tempo. Quando acabar a última, o tempo terminou!</div>
+    </aside>
+    <div class="timer-stage panel">
+      <div class="timer-reading"><span id="timerState">PRONTO PARA COMEÇAR</span><strong id="timerDisplay">02:00</strong><div class="progress-track"><div id="timerProgress"></div></div></div>
+      <div class="bunny-scene">
+        <span class="cloud cloud-one"></span><span class="cloud cloud-two"></span><span class="sun"></span>
+        <div class="hill hill-one"></div><div class="hill hill-two"></div>
+        <div class="bunny-shadow"></div>
+        <div id="bunny" class="bunny bunny-avatar" role="img" aria-label="Coelhinho do temporizador">
+          <img class="bunny-frame bunny-idle-frame" src="assets/bunny-idle-v2.webp" alt="" draggable="false">
+          <img class="bunny-frame bunny-chew-frame" src="assets/bunny-chew-v2.webp" alt="" draggable="false">
+          <div class="feed-carrot" id="biteCarrot" aria-hidden="true" hidden><i class="feed-root"></i><i class="feed-leaf"></i></div>
+          <img class="bunny-frame bunny-paws-frame" src="assets/bunny-idle-v2.webp" alt="" draggable="false" aria-hidden="true">
+        </div>
+        <div class="flower f1">✿</div><div class="flower f2">✿</div><div class="flower f3">✿</div>
+      </div>
+      <div class="carrot-tray"><p id="carrotStatus" aria-live="polite">10 cenouras para o coelhinho</p><div id="carrotRow" class="carrot-row"></div></div>
+    </div>
+  </div>
+</section>
+<section class="screen" id="associate" aria-labelledby="associateTitle" hidden>
+  <div class="page-head"><button class="back-link" data-go="home">‹ Voltar ao início</button><h1 id="associateTitle">Ligue os pares<span>.</span></h1><p>Use o lápis para ligar cada imagem à sua correspondente.</p></div>
+  <div class="game-layout assoc-layout">
+    <aside class="controls panel assoc-controls">
+      <h2>Escolha o tema</h2>
+      <div class="association-themes" role="group" aria-label="Temas de associação">
+        <button class="assoc-theme selected" data-assoc-theme="daily" aria-pressed="true"><span class="assoc-thumb assoc-thumb-daily"></span><span><strong>Dia a dia</strong><small>Objetos e lugares</small></span></button>
+        <button class="assoc-theme" data-assoc-theme="nature" aria-pressed="false"><span class="assoc-thumb assoc-thumb-nature"></span><span><strong>Natureza</strong><small>Animais e seus pares</small></span></button>
+        <button class="assoc-theme" data-assoc-theme="shapes" aria-pressed="false"><span class="assoc-thumb assoc-thumb-shapes"></span><span><strong>Formas</strong><small>Encaixes de madeira</small></span></button>
+      </div>
+      <div class="field-label assoc-size-label">Quantidade de pares</div>
+      <div class="size-options assoc-sizes" role="group" aria-label="Quantidade de pares">
+        <button class="size-choice selected" data-assoc-size="4" aria-pressed="true">4</button>
+        <button class="size-choice" data-assoc-size="8" aria-pressed="false">8</button>
+        <button class="size-choice" data-assoc-size="10" aria-pressed="false">10</button>
+        <button class="size-choice" data-assoc-size="12" aria-pressed="false">12</button>
+      </div>
+      <button id="newAssociation" class="play teal-btn">Nova rodada <span>↻</span></button>
+      <div class="tip">Arraste da imagem à esquerda até a imagem que combina à direita. Você também pode tocar em uma imagem de cada lado.</div>
+    </aside>
+    <div class="board-panel panel assoc-panel">
+      <div class="stats">
+        <div class="stat"><span class="stat-symbol mint">✓</span><div><small>Acertos</small><strong id="assocScore">0 / 4</strong></div></div>
+        <div class="stat"><span class="stat-symbol lavender">◷</span><div><small>Tempo</small><strong id="assocTime">00:00</strong></div></div>
+        <div class="stat"><span class="stat-symbol peach">↻</span><div><small>Tentativas</small><strong id="assocTries">0</strong></div></div>
+      </div>
+      <div class="progress-track"><div id="assocProgress"></div></div>
+      <p id="assocStatus" class="game-status" aria-live="polite">Qual imagem combina com qual?</p>
+      <div class="association-board" id="associationBoard" data-pair-count="4">
+        <div class="assoc-board-head"><span>Comece aqui</span><span>Encontre o par</span></div>
+        <div class="assoc-columns">
+          <div class="assoc-column assoc-left" id="assocLeft"></div>
+          <div class="assoc-column assoc-right" id="assocRight"></div>
+        </div>
+        <canvas id="assocCanvas" aria-hidden="true"></canvas>
+        <i class="drawing-pencil pencil-shape" id="drawingPencil" aria-hidden="true" hidden></i>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="screen" id="puzzle" aria-labelledby="puzzleTitle" hidden>
+  <div class="page-head"><button class="back-link" data-go="home">‹ Voltar ao início</button><h1 id="puzzleTitle">Tabuleiro de encaixes<span>.</span></h1><p>Pegue uma peça da bolsa e encontre o espaço com o mesmo formato!</p></div>
+  <div class="game-layout puzzle-layout">
+    <aside class="controls panel puzzle-controls">
+      <h2>Escolha o tema</h2>
+      <div class="puzzle-themes" role="group" aria-label="Temas de encaixes">
+        <button class="puzzle-theme selected" data-puzzle-theme="shapes" aria-pressed="true"><img src="assets/puzzle-shapes-2.webp" alt=""><span><strong>Formas</strong><small>Peças geométricas</small></span></button>
+        <button class="puzzle-theme" data-puzzle-theme="animals" aria-pressed="false"><img src="assets/puzzle-animals-0.webp" alt=""><span><strong>Animais</strong><small>Silhuetas de animais</small></span></button>
+        <button class="puzzle-theme" data-puzzle-theme="objects" aria-pressed="false"><img src="assets/puzzle-objects-0.webp" alt=""><span><strong>Objetos</strong><small>Formas do dia a dia</small></span></button>
+      </div>
+      <button id="newPuzzle" class="play gold-btn">Nova rodada <span>↻</span></button>
+      <div class="tip">Retire uma peça por vez da bolsa e arraste até o espaço correspondente. Se não encaixar, tente outro espaço!</div>
+    </aside>
+    <div class="board-panel panel puzzle-panel">
+      <div class="stats">
+        <div class="stat"><span class="stat-symbol mint">✓</span><div><small>Encaixes</small><strong id="puzzleScore">0 / 8</strong></div></div>
+        <div class="stat"><span class="stat-symbol lavender">◷</span><div><small>Tempo</small><strong id="puzzleTime">00:00</strong></div></div>
+        <div class="stat"><span class="stat-symbol peach">◆</span><div><small>Restantes</small><strong id="puzzleRemaining">8</strong></div></div>
+      </div>
+      <div class="progress-track"><div id="puzzleProgress"></div></div>
+      <p class="game-status" id="puzzleStatus" aria-live="polite">Pegue a primeira peça da bolsa!</p>
+      <div class="wood-puzzle" id="woodPuzzle" aria-label="Tabuleiro com oito espaços"></div>
+      <div class="puzzle-bag-zone" id="puzzleBagZone">
+        <div class="puzzle-bag-image"><img src="assets/puzzle-bag.webp" alt="Bolsa de peças" draggable="false"><button type="button" class="puzzle-current" id="puzzleCurrent" aria-label="Pegar peça"><img id="currentPieceImage" src="assets/puzzle-shapes-0.webp" alt="" draggable="false"></button></div>
+        <div class="bag-message"><strong id="puzzlePieceName">Pegue a peça</strong><span id="puzzleBagText">Arraste até o encaixe correspondente.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="screen" id="roach" aria-labelledby="roachTitle" hidden>
+  <div class="page-head"><button class="back-link" data-go="home">‹ Voltar ao início</button><h1 id="roachTitle">Caça às baratas<span>.</span></h1><p>Capriche na pontaria e use o chinelo antes que a barata fuja!</p></div>
+  <div class="game-layout roach-layout">
+    <aside class="controls panel">
+      <h2>Prepare-se!</h2>
+      <div class="field-label">Dificuldade</div>
+      <div class="roach-levels" role="group" aria-label="Dificuldade">
+        <button class="level-choice selected" data-roach-level="0" aria-pressed="true"><i class="level-dot easy"></i><div><strong>Fácil</strong><small>Barata mais lenta</small></div></button>
+        <button class="level-choice" data-roach-level="1" aria-pressed="false"><i class="level-dot medium"></i><div><strong>Médio</strong><small>Mais velocidade</small></div></button>
+        <button class="level-choice" data-roach-level="2" aria-pressed="false"><i class="level-dot hard"></i><div><strong>Difícil</strong><small>Corra atrás dela!</small></div></button>
+      </div>
+      <div class="field-label">Duração da partida</div>
+      <div class="size-options" role="group" aria-label="Tempo da partida">
+        <button class="size-choice selected" data-roach-sec="30" aria-pressed="true">30 s</button>
+        <button class="size-choice" data-roach-sec="60" aria-pressed="false">1 min</button>
+        <button class="size-choice" data-roach-sec="90" aria-pressed="false">1 min 30</button>
+        <button class="size-choice" data-roach-sec="120" aria-pressed="false">2 min</button>
+      </div>
+      <button id="roachStart" class="play berry-btn">Começar <span>▶</span></button>
+      <button id="roachReset" class="secondary-btn">Reiniciar ↻</button>
+      <div class="tip">Toque ou clique diretamente na barata. Cada acerto vale um ponto e outra barata aparece!</div>
+    </aside>
+    <div class="board-panel panel roach-panel">
+      <div class="stats">
+        <div class="stat"><span class="stat-symbol peach">◷</span><div><small>Tempo restante</small><strong id="roachTime">00:30</strong></div></div>
+        <div class="stat"><span class="stat-symbol mint">✓</span><div><small>Baratas acertadas</small><strong id="roachScore">0</strong></div></div>
+        <div class="stat"><span class="stat-symbol lavender">★</span><div><small>Nível</small><strong id="roachLevel">Fácil</strong></div></div>
+      </div>
+      <div class="progress-track"><div id="roachProgress"></div></div>
+      <p id="roachStatus" class="game-status" aria-live="polite">Pronto para caçar?</p>
+      <div id="roachArena" class="roach-arena" aria-label="Área de jogo de caça às baratas">
+        <div class="arena-idle" id="roachOverlay"><img src="assets/slipper.webp" alt="" draggable="false"><h3 id="roachOverlayTitle">Pegue o chinelo!</h3><p id="roachOverlayText">Acerte quantas baratas conseguir.</p><button id="roachOverlayStart" class="play berry-btn">Começar partida <span>▶</span></button></div>
+        <button type="button" class="roach-target" id="roachTarget" aria-label="Barata: acertar" hidden><img id="roachSprite" src="assets/roach-walk-1.webp" alt="" draggable="false"></button>
+        <div class="slipper-pointer" id="slipperPointer" hidden aria-hidden="true"><img src="assets/slipper.webp" alt="" draggable="false"></div>
+        <div class="slipper-strike" id="slipperStrike" hidden aria-hidden="true"><img src="assets/slipper.webp" alt="" draggable="false"></div>
+        <span class="roach-point" id="roachPoint" aria-hidden="true" hidden>+1</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="screen" id="race" aria-labelledby="raceTitle" hidden>
+  <div class="page-head"><button class="back-link" data-go="home">‹ Voltar ao início</button><h1 id="raceTitle">Corrida de aventura<span>.</span></h1><p>Desvie dos obstáculos deslizando para a esquerda ou para a direita!</p></div>
+  <div class="game-layout race-layout">
+    <aside class="controls panel race-controls">
+      <h2>Prepare sua corrida</h2>
+      <div class="field-label" id="raceCourseLabel">Onde vamos brincar?</div>
+      <div class="race-courses" role="group" aria-labelledby="raceCourseLabel">
+        <button class="race-course selected" data-race-course="road" aria-pressed="true"><span class="race-course-picture course-road"></span><span><strong>Trânsito</strong><small>Ruas e carros</small></span></button>
+        <button class="race-course" data-race-course="sea" aria-pressed="false"><span class="race-course-picture course-sea"></span><span><strong>Mar</strong><small>Ondas e boias</small></span></button>
+        <button class="race-course" data-race-course="river" aria-pressed="false"><span class="race-course-picture course-river"></span><span><strong>Rio</strong><small>Margens e troncos</small></span></button>
+      </div>
+      <div class="field-label" id="raceVehicleLabel">Escolha o veículo</div>
+      <div class="race-vehicles" id="raceVehicles" role="group" aria-labelledby="raceVehicleLabel">
+        <button class="race-vehicle selected" data-race-vehicle="car" aria-pressed="true"><img src="assets/race-car.webp" alt="" draggable="false"><strong>Carro</strong></button>
+        <button class="race-vehicle" data-race-vehicle="motorcycle" aria-pressed="false"><img src="assets/race-motorcycle.webp" alt="" draggable="false"><strong>Moto</strong></button>
+        <button class="race-vehicle" data-race-vehicle="truck" aria-pressed="false"><img src="assets/race-truck.webp" alt="" draggable="false"><strong>Caminhão</strong></button>
+        <button class="race-vehicle" data-race-vehicle="boat" aria-pressed="false" hidden><img src="assets/race-boat.webp" alt="" draggable="false"><strong>Lancha</strong></button>
+        <button class="race-vehicle" data-race-vehicle="jetski" aria-pressed="false" hidden><img src="assets/race-jetski.webp" alt="" draggable="false"><strong>Jet ski</strong></button>
+      </div>
+      <div class="field-label" id="raceLevelLabel">Dificuldade</div>
+      <div class="race-levels" role="group" aria-labelledby="raceLevelLabel">
+        <button class="size-choice selected" data-race-level="0" aria-pressed="true">Fácil</button>
+        <button class="size-choice" data-race-level="1" aria-pressed="false">Médio</button>
+        <button class="size-choice" data-race-level="2" aria-pressed="false">Difícil</button>
+      </div>
+      <button class="play race-btn" id="raceStart">Começar <span>▶</span></button>
+      <button class="secondary-btn" id="raceReset">Reiniciar ↻</button>
+      <div class="tip race-tip">Mova o dedo ou o mouse para os lados. Cada obstáculo desviado vale um ponto. Você tem três vidas!</div>
+    </aside>
+    <div class="board-panel panel race-panel" id="racePanel">
+      <div class="stats race-stats">
+        <div class="stat"><span class="stat-symbol mint">✓</span><div><small>Desvios</small><strong id="raceScore">0</strong></div></div>
+        <div class="stat"><span class="stat-symbol peach">◷</span><div><small>Tempo</small><strong id="raceTime">00:00</strong></div></div>
+        <div class="stat"><span class="stat-symbol race-heart-symbol">♥</span><div><small>Vidas</small><strong class="race-hearts" id="raceLives" aria-label="3 vidas">♥ ♥ ♥</strong></div></div>
+      </div>
+      <div class="race-status-row"><p id="raceStatus" class="game-status" aria-live="polite">Pronto para a aventura?</p><span class="race-record">Recorde: <b id="raceRecord">0</b></span></div>
+      <div class="race-arena" id="raceArena" data-course="road" data-status="ready" tabindex="0" role="region" aria-label="Pista da corrida. Deslize para os lados ou use as setas do teclado.">
+        <div class="race-surface" aria-hidden="true"><div class="race-stripes"></div><div class="race-bank bank-left"></div><div class="race-bank bank-right"></div></div>
+        <div id="raceObstacles" class="race-obstacles" aria-hidden="true"></div>
+        <div id="racePlayer" class="race-player" aria-hidden="true"><div class="race-wake"></div><img id="racePlayerImg" src="assets/race-car.webp" alt="" draggable="false"></div>
+        <div class="race-flash" id="raceFlash" aria-hidden="true" hidden></div>
+        <div class="race-plus" id="racePlus" aria-hidden="true" hidden>+1</div>
+        <div class="race-overlay" id="raceOverlay">
+          <div class="race-overlay-card">
+            <img id="raceOverlayImage" src="assets/race-car.webp" alt="" draggable="false">
+            <h3 id="raceOverlayTitle">Pronto para dirigir?</h3>
+            <p id="raceOverlayText">Desvie dos obstáculos e faça muitos pontos!</p>
+            <button class="play race-btn" id="raceOverlayStart">Começar corrida <span>▶</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="race-steering">
+        <button class="race-steer" id="raceLeft" aria-label="Mover para a esquerda">‹ <span>Esquerda</span></button>
+        <button class="race-steer race-pause" id="racePause" aria-label="Iniciar a corrida">▶ <span>Começar</span></button>
+        <button class="race-steer" id="raceRight" aria-label="Mover para a direita"><span>Direita</span> ›</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="screen" id="drawing" aria-labelledby="drawingTitle" hidden>
+  <div class="page-head"><button class="back-link" data-go="home">‹ Voltar ao início</button><h1 id="drawingTitle">Lousa Mágica<span>.</span></h1><p>Desenhe do seu jeito ou siga os contornos e pinte com suas cores favoritas.</p></div>
+  <div class="draw-studio panel" id="drawStudio">
+    <div class="draw-setup">
+      <div class="draw-field">
+        <span class="draw-label" id="drawModeLabel">Modo de desenho</span>
+        <div class="draw-segments" role="group" aria-labelledby="drawModeLabel">
+          <button class="draw-segment selected" data-drawmode="free" aria-pressed="true">Livre</button>
+          <button class="draw-segment" data-drawmode="trace" aria-pressed="false">Contornar e pintar</button>
+        </div>
+      </div>
+      <div class="draw-field">
+        <span class="draw-label" id="drawBoardLabel">Fundo da lousa</span>
+        <div class="draw-segments" role="group" aria-labelledby="drawBoardLabel">
+          <button class="draw-segment selected" data-drawboard="white" aria-pressed="true"><i class="draw-board-dot white"></i>Branco</button>
+          <button class="draw-segment" data-drawboard="green" aria-pressed="false"><i class="draw-board-dot green"></i>Verde</button>
+        </div>
+      </div>
+      <div class="draw-field draw-model-fields" id="drawModelFields" hidden>
+        <label class="draw-label" for="drawCategory">Tema</label>
+        <select id="drawCategory" class="draw-select"></select>
+      </div>
+      <div class="draw-field draw-model-fields" id="drawModelPicker" hidden>
+        <label class="draw-label" for="drawModel">Desenho</label>
+        <select id="drawModel" class="draw-select"></select>
+      </div>
+    </div>
+    <details id="drawGallery" class="draw-gallery" hidden>
+      <summary>Escolher por imagem <span id="drawGalleryCount"></span></summary>
+      <div id="drawThumbnails" class="draw-thumbnails"></div>
+    </details>
+    <div class="draw-options" id="drawOptions" hidden>
+      <label class="draw-check"><input type="checkbox" id="drawShowGuide" checked> Mostrar contorno</label>
+      <label class="draw-check"><input type="checkbox" id="drawShowReference"> Ver gabarito colorido</label>
+    </div>
+    <div id="drawWorkspace" class="draw-workspace">
+      <div class="draw-board-area">
+        <div class="draw-toolbar">
+          <div class="draw-tools">
+            <div class="draw-segments" role="group" aria-label="Ferramenta">
+              <button class="draw-segment selected" data-drawtool="pen" aria-pressed="true"><i class="draw-pen-icon" aria-hidden="true"></i>Caneta</button>
+              <button class="draw-segment" data-drawtool="eraser" aria-pressed="false"><i class="draw-eraser-icon" aria-hidden="true"></i>Borracha</button>
+            </div>
+          </div>
+          <div class="draw-width">
+            <label class="draw-label" for="drawSize">Espessura <output for="drawSize" id="drawSizeValue">8</output></label>
+            <div class="draw-range-row"><input id="drawSize" type="range" min="2" max="70" step="1" value="8"><span class="draw-tip-sample" id="drawTipSample" aria-hidden="true"></span></div>
+          </div>
+          <div class="draw-actions">
+            <button class="draw-action" id="drawUndo" disabled aria-label="Desfazer último traço"><span aria-hidden="true">↶</span> Desfazer</button>
+            <button class="draw-action" id="drawRedo" disabled aria-label="Refazer último traço"><span aria-hidden="true">↷</span> Refazer</button>
+            <button class="draw-action draw-clear" id="drawClear" disabled><i class="draw-trash-icon" aria-hidden="true"></i>Limpar</button>
+            <button class="draw-action draw-expand" id="drawExpand" aria-pressed="false">Ampliar lousa</button>
+          </div>
+        </div>
+        <div class="draw-board-row">
+          <div class="draw-colors draw-palette">
+            <span class="draw-label" id="drawPaletteLabel">Cores</span>
+            <div class="draw-swatches" id="drawColors" role="group" aria-labelledby="drawPaletteLabel"></div>
+          </div>
+          <div class="draw-board-frame">
+            <div class="draw-surface" id="drawSurface">
+              <canvas width="1080" height="780" id="drawGuide" aria-hidden="true"></canvas>
+              <canvas width="1080" height="780" id="drawInk" tabindex="0" aria-label="Lousa de desenho. Use o dedo ou mouse para desenhar. Pelo teclado, use as setas para mover a caneta e a barra de espaço para marcar."></canvas>
+              <span id="drawToolCursor" class="draw-tool-cursor" aria-hidden="true" hidden>
+                <i class="draw-cursor-footprint"></i>
+                <i class="draw-cursor-pencil"><i class="draw-pencil-cap"></i><i class="draw-pencil-band"></i><i class="draw-pencil-body"></i><i class="draw-pencil-tip"></i></i>
+                <i class="draw-cursor-eraser"></i>
+              </span>
+              <span id="drawKeyboardCursor" class="draw-key-cursor" hidden aria-hidden="true"></span>
+            </div>
+            <div class="draw-tray" aria-hidden="true"><i class="draw-marker marker-red"></i><i class="draw-marker marker-blue"></i><i class="draw-marker marker-green"></i><i class="draw-tray-eraser"></i></div>
+          </div>
+        </div>
+      </div>
+      <aside class="draw-reference" id="drawReference" hidden>
+        <div class="draw-reference-head"><h2>Gabarito colorido</h2><button id="drawCloseRef" class="draw-close-ref" aria-label="Fechar gabarito">×</button></div>
+        <canvas id="drawReferenceCanvas" width="360" height="300" aria-label="Exemplo colorido do desenho selecionado"></canvas>
+        <strong id="drawReferenceName"></strong>
+        <p>Inspire-se nas cores ou invente as suas!</p>
+      </aside>
+    </div>
+    <p class="draw-help" id="drawHelp">Escolha uma cor e arraste o dedo ou o mouse sobre a lousa.</p>
+    <div class="draw-live" id="drawStatus" role="status" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer"><span class="footer-brand">tointoin<span>Play</span></span><span>Brincar é aprender, no seu ritmo.</span><a class="footer-policy" href="politica-de-privacidade.html">Política de Privacidade e Uso</a></footer>
+<div class="celebration" id="celebration" hidden role="dialog" aria-modal="true" aria-labelledby="celebrateTitle">
+  <div class="celebration-box"><div class="big-star" aria-hidden="true">★</div><h2 id="celebrateTitle">Muito bem!</h2><p id="celebrateText"></p><button class="primary" id="celebrateAgain">Brincar de novo</button><button class="secondary-btn" id="celebrateClose">Continuar</button></div>
+</div>
+<div id="confetti" aria-hidden="true"></div>
+<img class="puzzle-ghost" id="puzzleGhost" alt="" draggable="false" hidden>
+</body>
+</html>
